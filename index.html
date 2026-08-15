@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Book on the Floor / 书掉在地上</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+SC:wght@700;900&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-yellow: #FFEA61;
+      --pop-red: #E8321A;
+      --pop-blue: #1A3C8F;
+      --saffron: #FF8C00;
+      --gold: #FFD700;
+      --card-bg: #FFFFFF;
+      --text-dark: #111111;
+      --panel-border: 4px solid #111111;
+      --pop-shadow: 4px 4px 0px #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-yellow);
+      background-image: radial-gradient(#E8C822 20%, transparent 20%);
+      background-size: 16px 16px;
+      font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 430px;
+      height: 92vh;
+      max-height: 820px;
+      background: #FFF;
+      border: var(--panel-border);
+      box-shadow: 8px 8px 0px #111111;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      padding: 12px 16px;
+      background: #FFF;
+      border-bottom: var(--panel-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #DDD;
+      border: 2px solid #111;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    /* Main Viewport */
+    .viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #FAFAFA;
+    }
+
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateX(30px);
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* Bottom Navigation Controls */
+    .nav-controls {
+      padding: 12px 16px;
+      background: #FFF;
+      border-top: var(--panel-border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .btn {
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      padding: 10px 20px;
+      border: var(--panel-border);
+      border-radius: 12px;
+      background: #FFF;
+      box-shadow: var(--pop-shadow);
+      cursor: pointer;
+      transition: all 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #111;
+    }
+
+    .btn-primary {
+      background: var(--pop-red);
+      color: #FFF;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Typography & Comic Styling */
+    h1 {
+      font-family: 'Bangers', cursive;
+      color: var(--pop-blue);
+      text-shadow: 2px 2px 0px var(--gold);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 900;
+      color: var(--pop-red);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #FFF;
+      border: var(--panel-border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--pop-shadow);
+      margin: 6px 0;
+      width: 100%;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .cn-text {
+      color: var(--pop-blue);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+      margin-top: 4px;
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    /* Text-to-Speech Audio Buttons */
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn-speaker {
+      background: #FFF;
+      border: 2px solid #111;
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #111;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.1s;
+    }
+
+    .btn-speaker:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #111;
+    }
+
+    .btn-speaker.speaking {
+      background: var(--gold);
+      animation: pulse 1s infinite alternate;
+    }
+
+    /* Character Visual Canvas */
+    .scene-canvas {
+      width: 100%;
+      height: 210px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .starburst {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: spin 12s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .bounce {
+      animation: bounce 1.5s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .thud-effect {
+      position: absolute;
+      font-family: 'Bangers', cursive;
+      font-size: 2.2rem;
+      color: var(--pop-red);
+      text-shadow: 2px 2px 0px #111;
+      top: 40%;
+      opacity: 0;
+      transform: scale(0.5) rotate(-10deg);
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .thud-effect.active {
+      opacity: 1;
+      transform: scale(1.3) rotate(-10deg);
+    }
+
+    .badge-pop {
+      background: var(--pop-red);
+      color: #FFF;
+      font-family: 'Bangers', cursive;
+      font-size: 1.3rem;
+      padding: 4px 14px;
+      border: var(--panel-border);
+      box-shadow: var(--pop-shadow);
+      border-radius: 30px;
+      transform: rotate(-3deg);
+      margin-bottom: 4px;
+    }
+
+    .dark-aura {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(80,0,100,0.8) 0%, rgba(0,0,0,0) 70%);
+      animation: pulse 2s infinite alternate;
+    }
+
+    .golden-aura {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,215,0,0.9) 0%, rgba(255,140,0,0) 70%);
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.1); opacity: 0.9; }
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .option-btn {
+      background: #FFF;
+      border: var(--panel-border);
+      box-shadow: var(--pop-shadow);
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.1s;
+    }
+
+    .option-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #111;
+    }
+
+    .option-btn.wrong {
+      background: #FFD2D2;
+      border-color: var(--pop-red);
+    }
+
+    .option-btn.correct {
+      background: #D2FFD2;
+      border-color: green;
+    }
+
+    .wisdom-card {
+      background: #FFF8E7;
+      border: var(--panel-border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--pop-shadow);
+      text-align: center;
+      width: 100%;
+    }
+
+    .book-object {
+      width: 44px;
+      height: 32px;
+      background: var(--pop-blue);
+      border: 2px solid #111;
+      border-radius: 3px;
+      position: absolute;
+      transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      box-shadow: 2px 2px 0 #111;
+    }
+    .book-object::before {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 34px;
+      height: 24px;
+      background: #FFF;
+      border: 1px solid #111;
+    }
+
+    .svg-char {
+      height: 170px;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- Top Progress Bar -->
+  <div class="top-bar">
+    <div class="dots-container" id="dotsContainer"></div>
+  </div>
+
+  <!-- Main Viewport -->
+  <div class="viewport">
+
+    <!-- PAGE 1: Title -->
+    <div class="page active" id="page-1">
+      <div style="z-index: 2; margin-top: 10px;">
+        <h1 style="font-size: 2.1rem;">THE BOOK ON THE FLOOR</h1>
+        <div class="subtitle">书掉在地上</div>
+      </div>
+
+      <div class="scene-canvas">
+        <div class="starburst"></div>
+        <svg class="svg-char bounce" viewBox="0 0 100 120">
+          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
+          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <circle cx="42" cy="42" r="3" fill="#111"/>
+          <circle cx="58" cy="42" r="3" fill="#111"/>
+          <path d="M 42 52 Q 50 60 58 52" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+          <path d="M 35 100 L 65 100 L 65 118 L 35 118 Z" fill="#1A3C8F" stroke="#111" stroke-width="3"/>
+        </svg>
+
+        <svg class="svg-char bounce" style="animation-delay: 0.2s;" viewBox="0 0 100 120">
+          <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 28 35 Q 24 45 29 50" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 72 35 Q 76 45 71 50" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 40 36 Q 44 40 46 36" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 54 36 Q 56 40 60 36" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 44 48 Q 50 53 56 48" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+          <path d="M 38 65 Q 50 85 62 65" fill="none" stroke="#FFD700" stroke-width="4" stroke-dasharray="2,4"/>
+        </svg>
+      </div>
+
+      <div class="speech-bubble">
+        A Buddhist Karma Story for Children
+        <span class="cn-text">给孩子的佛教因果故事</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('A Buddhist Karma Story for Children', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('给孩子的佛教因果故事', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Kai Tosses Book -->
+    <div class="page" id="page-2">
+      <div class="speech-bubble">
+        Kai is careless. He tosses his book onto the dirty floor!
+        <span class="cn-text">凯凯很不小心，把书乱扔在脏地板上！</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Kai is careless. He tosses his book onto the dirty floor!', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('凯凯很不小心，把书乱扔在脏地板上！', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+
+      <div class="scene-canvas" id="p2-canvas">
+        <div class="thud-effect" id="thudText">THUD! 啪！</div>
+        <svg class="svg-char" viewBox="0 0 100 120">
+          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
+          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 38 40 L 46 43" stroke="#111" stroke-width="3"/>
+          <path d="M 62 40 L 54 43" stroke="#111" stroke-width="3"/>
+          <path d="M 42 54 Q 50 48 58 54" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+          <path d="M 65 75 L 85 60" fill="none" stroke="#FFE0BD" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <div class="book-object" id="animBook" style="top: 30px; right: 60px; transform: rotate(15deg);"></div>
+      </div>
+      <div></div>
+    </div>
+
+    <!-- PAGE 3: Master Bo Sees It -->
+    <div class="page" id="page-3">
+      <div class="speech-bubble">
+        Oh no! Master Bo sees the book on the floor. He looks very concerned.
+        <span class="cn-text">呀！博导师看到了地上的书，表情十分忧心。</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Oh no! Master Bo sees the book on the floor. He looks very concerned.', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('呀！博导师看到了地上的书，表情十分忧心。', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+
+      <div class="scene-canvas">
+        <svg style="position: absolute; top: 10px; width: 100px; height: 50px;" viewBox="0 0 100 50">
+          <path d="M 20 40 L 10 10 M 50 40 L 50 5 M 80 40 L 90 10" stroke="#E8321A" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <svg class="svg-char" viewBox="0 0 100 120">
+          <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 28 35 Q 24 45 29 50" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 72 35 Q 76 45 71 50" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 36 32 L 46 36" stroke="#111" stroke-width="2.5"/>
+          <path d="M 64 32 L 54 36" stroke="#111" stroke-width="2.5"/>
+          <circle cx="43" cy="40" r="2.5" fill="#111"/>
+          <circle cx="57" cy="40" r="2.5" fill="#111"/>
+          <circle cx="50" cy="49" r="4" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+        </svg>
+      </div>
+      <div></div>
+    </div>
+
+    <!-- PAGE 4: Master Bo Speaks -->
+    <div class="page" id="page-4">
+      <div class="speech-bubble">
+        "Books carry the wisdom of the ages. The floor is where dirt lives — is that where wisdom belongs?"
+        <span class="cn-text">“书本承载着古今的智慧。地板是尘土所在之处——难道智慧应该放在那里吗？”</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Books carry the wisdom of the ages. The floor is where dirt lives — is that where wisdom belongs?', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('书本承载着古今的智慧。地板是尘土所在之处——难道智慧应该放在那里吗？', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+
+      <div class="scene-canvas">
+        <svg class="svg-char" viewBox="0 0 100 120">
+          <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 40 36 A 2 2 0 0 1 46 36" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 54 36 A 2 2 0 0 1 60 36" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 45 48 Q 50 45 55 48" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+          <path d="M 30 75 L 15 50" stroke="#FF8C00" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 15 50 L 15 35" stroke="#FFE0BD" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div></div>
+    </div>
+
+    <!-- PAGE 5: Bad Karma -->
+    <div class="page" id="page-5">
+      <div class="badge-pop" style="background: #333;">BAD KARMA / 恶因</div>
+
+      <div class="scene-canvas">
+        <div class="dark-aura"></div>
+        <svg class="svg-char" viewBox="0 0 100 120">
+          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
+          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <circle cx="42" cy="42" r="3" fill="#111"/>
+          <circle cx="58" cy="42" r="3" fill="#111"/>
+          <path d="M 42 54 Q 50 46 58 54" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+        </svg>
+        <span style="position: absolute; top: 20px; font-size: 2.5rem;">☁️ 😢</span>
+      </div>
+
+      <div class="speech-bubble">
+        Disrespecting books creates a cloudy mind and bad karma. It makes learning harder!
+        <span class="cn-text">不尊重书本会带来愚痴的恶果，会让学习变得困难！</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Disrespecting books creates a cloudy mind and bad karma. It makes learning harder!', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('不尊重书本会带来愚痴的恶果，会让学习变得困难！', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 6: Kai Picks Up Book -->
+    <div class="page" id="page-6">
+      <div class="badge-pop" style="background: green;">GOOD ACTION! 好行为！</div>
+
+      <div class="scene-canvas">
+        <svg class="svg-char" viewBox="0 0 100 120">
+          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
+          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <circle cx="42" cy="42" r="3" fill="#111"/>
+          <circle cx="58" cy="42" r="3" fill="#111"/>
+          <path d="M 44 52 Q 50 56 56 52" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+          <rect x="35" y="65" width="30" height="20" fill="#1A3C8F" stroke="#111" stroke-width="2"/>
+        </svg>
+        <span style="position: absolute; top: 10px; font-size: 2rem;">✨ ⭐ ✨</span>
+      </div>
+
+      <div class="speech-bubble">
+        Kai understands! He uses both hands to gently pick up the book.
+        <span class="cn-text">凯凯明白了！他用双手轻轻把书捡起来。</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Kai understands! He uses both hands to gently pick up the book.', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('凯凯明白了！他用双手轻轻把书捡起来。', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 7: Good Karma -->
+    <div class="page" id="page-7">
+      <div class="badge-pop">GOOD KARMA / 善果</div>
+
+      <div class="scene-canvas">
+        <div class="golden-aura"></div>
+        <svg class="svg-char" viewBox="0 0 100 120">
+          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
+          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <circle cx="42" cy="42" r="3" fill="#111"/>
+          <circle cx="58" cy="42" r="3" fill="#111"/>
+          <path d="M 40 50 Q 50 62 60 50 Z" fill="#E8321A" stroke="#111" stroke-width="2"/>
+          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+        </svg>
+        <span style="position: absolute; top: 10px; font-size: 2.2rem;">💡 🏆 A+</span>
+      </div>
+
+      <div class="speech-bubble">
+        Respecting knowledge brings a sharp, bright mind and good karma!
+        <span class="cn-text">尊重知识能带来聪慧的心智与良好的善果！</span>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Respecting knowledge brings a sharp, bright mind and good karma!', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('尊重知识能带来聪慧的心智与良好的善果！', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 8: Quiz -->
+    <div class="page" id="page-8">
+      <h1 style="font-size: 1.5rem;">QUIZ / 测验时间</h1>
+      
+      <div class="speech-bubble" style="margin: 4px 0;">
+        Where should Kai put his book?
+        <span class="cn-text">凯凯应该把书放在哪里呢？</span>
+      </div>
+
+      <div class="quiz-options">
+        <button class="option-btn" onclick="checkQuiz(false, this)">
+          <span>❌</span> On the floor / 放在地上
+        </button>
+        <button class="option-btn" onclick="checkQuiz(true, this)">
+          <span>📚</span> On the bookshelf / 放在书架上
+        </button>
+        <button class="option-btn" onclick="checkQuiz(false, this)">
+          <span>🗑️</span> Under the chair / 放在椅子底下
+        </button>
+      </div>
+
+      <div id="quizFeedback" style="height: 24px; font-weight: 900; margin-top: 6px; text-align: center;"></div>
+    </div>
+
+    <!-- PAGE 9: End Page -->
+    <div class="page" id="page-9">
+      <h1 style="font-size: 1.8rem;">SOW GOOD SEEDS!</h1>
+      <div class="subtitle">善因善果</div>
+
+      <div class="scene-canvas" style="height: 140px;">
+        <svg class="svg-char bounce" viewBox="0 0 100 120" style="height: 130px;">
+          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
+          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <circle cx="42" cy="42" r="3" fill="#111"/>
+          <circle cx="58" cy="42" r="3" fill="#111"/>
+          <path d="M 42 52 Q 50 60 58 52" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+        </svg>
+        <svg class="svg-char bounce" viewBox="0 0 100 120" style="height: 130px; animation-delay: 0.1s;">
+          <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 44 48 Q 50 53 56 48" fill="none" stroke="#111" stroke-width="2.5"/>
+          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="wisdom-card">
+        <div style="font-weight: 900; color: var(--pop-blue);">WISDOM CARD / 智慧卡</div>
+        <p style="font-size: 0.8rem; margin-top: 2px; font-weight: 800;">
+          Respect books and learning, and wisdom will always follow you!
+          <span class="cn-text" style="margin-top:2px;">恭敬文字与书本，智慧将常伴你左右！</span>
+        </p>
+        <div class="audio-controls">
+          <button class="btn-speaker" onclick="speakText('Respect books and learning, and wisdom will always follow you!', 'en-US', this)">🔊 English</button>
+          <button class="btn-speaker" onclick="speakText('恭敬文字与书本，智慧将常伴你左右！', 'zh-CN', this)">🔊 中文</button>
+        </div>
+      </div>
+
+      <button class="btn btn-gold" style="margin-top: 8px; width: 100%;" onclick="goToPage(1)">
+        再读 🔄 RESTART
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Bottom Controls -->
+  <div class="nav-controls">
+    <button class="btn" id="prevBtn" onclick="changePage(-1)">BACK</button>
+    <button class="btn btn-primary" id="nextBtn" onclick="changePage(1)">NEXT</button>
+  </div>
+</div>
+
+<script>
+  let currentPage = 1;
+  const totalPages = 9;
+  let quizPassed = false;
+
+  // Initialize dots
+  const dotsContainer = document.getElementById('dotsContainer');
+  for (let i = 1; i <= totalPages; i++) {
+    const dot = document.createElement('div');
+    dot.className = `dot ${i === 1 ? 'active' : ''}`;
+    dotsContainer.appendChild(dot);
+  }
+
+  // Text to Speech Engine
+  function speakText(text, lang, btnElement) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.btn-speaker').forEach(btn => btn.classList.remove('speaking'));
+
+      if (!text) return;
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = 0.85; // Slightly slower speed for young children
+
+      if (btnElement) btnElement.classList.add('speaking');
+
+      utterance.onend = () => { if (btnElement) btnElement.classList.remove('speaking'); };
+      utterance.onerror = () => { if (btnElement) btnElement.classList.remove('speaking'); };
+
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function updateUI() {
+    // Stop speech synthesis when changing pages
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    document.querySelectorAll('.page').forEach((pg, idx) => {
+      pg.classList.toggle('active', idx + 1 === currentPage);
+    });
+
+    document.querySelectorAll('.dot').forEach((dot, idx) => {
+      dot.classList.toggle('active', idx + 1 === currentPage);
+    });
+
+    document.getElementById('prevBtn').disabled = (currentPage === 1);
+    
+    const nextBtn = document.getElementById('nextBtn');
+    if (currentPage === totalPages) {
+      nextBtn.style.display = 'none';
+    } else {
+      nextBtn.style.display = 'inline-flex';
+      if (currentPage === 8 && !quizPassed) {
+        nextBtn.disabled = true;
+      } else {
+        nextBtn.disabled = false;
+      }
+    }
+
+    if (currentPage === 2) {
+      triggerPage2Animation();
+    }
+  }
+
+  function changePage(delta) {
+    if (currentPage + delta >= 1 && currentPage + delta <= totalPages) {
+      currentPage += delta;
+      updateUI();
+    }
+  }
+
+  function goToPage(pageNum) {
+    currentPage = pageNum;
+    if (pageNum === 1) {
+      quizPassed = false;
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('wrong', 'correct');
+      });
+      document.getElementById('quizFeedback').innerText = '';
+    }
+    updateUI();
+  }
+
+  function triggerPage2Animation() {
+    const book = document.getElementById('animBook');
+    const thud = document.getElementById('thudText');
+    
+    book.style.top = "20px";
+    book.style.right = "60px";
+    book.style.transform = "rotate(15deg)";
+    thud.classList.remove('active');
+
+    setTimeout(() => {
+      book.style.top = "160px";
+      book.style.right = "130px";
+      book.style.transform = "rotate(80deg)";
+      
+      setTimeout(() => {
+        thud.classList.add('active');
+      }, 500);
+    }, 400);
+  }
+
+  function checkQuiz(isCorrect, btnElement) {
+    const feedback = document.getElementById('quizFeedback');
+    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('wrong', 'correct'));
+
+    if (isCorrect) {
+      btnElement.classList.add('correct');
+      feedback.style.color = "green";
+      feedback.innerText = "CORRECT! 太棒了！🎉";
+      quizPassed = true;
+      document.getElementById('nextBtn').disabled = false;
+      speakText('Correct! Very good!', 'en-US', null);
+    } else {
+      btnElement.classList.add('wrong');
+      feedback.style.color = "var(--pop-red)";
+      feedback.innerText = "Try Again! 再试一次！❌";
+      speakText('Try again!', 'en-US', null);
+    }
+  }
+
+  updateUI();
+</script>
+
+</body>
+</html>
