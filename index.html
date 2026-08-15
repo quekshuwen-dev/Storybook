@@ -58,7 +58,6 @@
       position: relative;
     }
 
-    /* Top Navigation Bar */
     .top-bar {
       padding: 12px 16px;
       background: #FFF;
@@ -89,7 +88,6 @@
       transform: scale(1.25);
     }
 
-    /* Main Viewport */
     .viewport {
       flex: 1;
       position: relative;
@@ -120,7 +118,6 @@
       transform: translateX(0);
     }
 
-    /* Bottom Navigation Controls */
     .nav-controls {
       padding: 12px 16px;
       background: #FFF;
@@ -169,7 +166,6 @@
       transform: none;
     }
 
-    /* Typography & Comic Styling */
     h1 {
       font-family: 'Bangers', cursive;
       color: var(--pop-blue);
@@ -209,7 +205,6 @@
       font-size: 0.85rem;
     }
 
-    /* Text-to-Speech Audio Buttons */
     .audio-controls {
       display: flex;
       gap: 8px;
@@ -242,10 +237,9 @@
       animation: pulse 1s infinite alternate;
     }
 
-    /* Character Visual Canvas */
     .scene-canvas {
       width: 100%;
-      height: 210px;
+      height: 220px;
       position: relative;
       display: flex;
       justify-content: center;
@@ -399,7 +393,7 @@
     }
 
     .svg-char {
-      height: 170px;
+      height: 185px;
       z-index: 2;
     }
   </style>
@@ -424,17 +418,44 @@
 
       <div class="scene-canvas">
         <div class="starburst"></div>
-        <svg class="svg-char bounce" viewBox="0 0 100 120">
-          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
-          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
-          <circle cx="42" cy="42" r="3" fill="#111"/>
-          <circle cx="58" cy="42" r="3" fill="#111"/>
-          <path d="M 42 52 Q 50 60 58 52" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
-          <path d="M 35 100 L 65 100 L 65 118 L 35 118 Z" fill="#1A3C8F" stroke="#111" stroke-width="3"/>
+        
+        <!-- Kai Character (Photo Uniform Match) -->
+        <svg class="svg-char bounce" viewBox="0 0 100 130">
+          <!-- Head Base -->
+          <circle cx="50" cy="35" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <!-- Hair (Natural side-part fringe) -->
+          <path d="M 30 35 C 30 18, 70 18, 70 35 C 62 25, 45 23, 30 35 Z" fill="#111"/>
+          <path d="M 45 22 Q 52 32 58 24" fill="#111" stroke="#111" stroke-width="1.5"/>
+          <!-- Expressive Eyes -->
+          <circle cx="42" cy="35" r="2.5" fill="#111"/>
+          <circle cx="58" cy="35" r="2.5" fill="#111"/>
+          <!-- Mouth Happy -->
+          <path d="M 43 45 Q 50 51 57 45" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+          
+          <!-- Collared Polo Shirt (Light Blue + Dark Blue Raglan Sleeves & Collar) -->
+          <path d="M 30 55 L 70 55 L 75 90 L 25 90 Z" fill="#87CEEB" stroke="#111" stroke-width="3"/> <!-- Light Blue Main -->
+          <path d="M 28 55 L 18 70 L 28 73 Z" fill="#1A3C8F" stroke="#111" stroke-width="2.5"/> <!-- Royal Blue Left Sleeve -->
+          <path d="M 72 55 L 82 70 L 72 73 Z" fill="#1A3C8F" stroke="#111" stroke-width="2.5"/> <!-- Royal Blue Right Sleeve -->
+          <path d="M 40 55 L 50 63 L 60 55 Z" fill="#1A3C8F" stroke="#111" stroke-width="2"/> <!-- Collar -->
+          <!-- School Badge -->
+          <rect x="58" y="62" width="6" height="8" fill="#E8321A" stroke="#111" stroke-width="1"/>
+
+          <!-- Dark Navy Shorts -->
+          <path d="M 30 90 L 70 90 L 68 108 L 32 108 Z" fill="#122454" stroke="#111" stroke-width="3"/>
+          
+          <!-- Legs & White Socks -->
+          <rect x="36" y="108" width="8" height="12" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <rect x="56" y="108" width="8" height="12" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <rect x="35" y="114" width="10" height="6" fill="#FFF" stroke="#111" stroke-width="2"/>
+          <rect x="55" y="114" width="10" height="6" fill="#FFF" stroke="#111" stroke-width="2"/>
+
+          <!-- Chunky White Sneakers -->
+          <ellipse cx="38" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
+          <ellipse cx="62" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
         </svg>
 
-        <svg class="svg-char bounce" style="animation-delay: 0.2s;" viewBox="0 0 100 120">
+        <!-- Master Bo Character -->
+        <svg class="svg-char bounce" style="animation-delay: 0.2s;" viewBox="0 0 100 130">
           <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
           <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
           <path d="M 28 35 Q 24 45 29 50" fill="none" stroke="#111" stroke-width="3"/>
@@ -442,7 +463,7 @@
           <path d="M 40 36 Q 44 40 46 36" fill="none" stroke="#111" stroke-width="2.5"/>
           <path d="M 54 36 Q 56 40 60 36" fill="none" stroke="#111" stroke-width="2.5"/>
           <path d="M 44 48 Q 50 53 56 48" fill="none" stroke="#111" stroke-width="2.5"/>
-          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+          <path d="M 25 60 L 75 60 L 80 125 L 20 125 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
           <path d="M 38 65 Q 50 85 62 65" fill="none" stroke="#FFD700" stroke-width="4" stroke-dasharray="2,4"/>
         </svg>
       </div>
@@ -470,15 +491,24 @@
 
       <div class="scene-canvas" id="p2-canvas">
         <div class="thud-effect" id="thudText">THUD! 啪！</div>
-        <svg class="svg-char" viewBox="0 0 100 120">
-          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
-          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
-          <path d="M 38 40 L 46 43" stroke="#111" stroke-width="3"/>
-          <path d="M 62 40 L 54 43" stroke="#111" stroke-width="3"/>
-          <path d="M 42 54 Q 50 48 58 54" fill="none" stroke="#111" stroke-width="3"/>
-          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
-          <path d="M 65 75 L 85 60" fill="none" stroke="#FFE0BD" stroke-width="8" stroke-linecap="round"/>
+        
+        <svg class="svg-char" viewBox="0 0 100 130">
+          <circle cx="50" cy="35" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 30 35 C 30 18, 70 18, 70 35 C 62 25, 45 23, 30 35 Z" fill="#111"/>
+          <!-- Cheeky eyes -->
+          <path d="M 38 32 L 46 35" stroke="#111" stroke-width="3"/>
+          <path d="M 62 32 L 54 35" stroke="#111" stroke-width="3"/>
+          <path d="M 43 46 Q 50 40 57 46" fill="none" stroke="#111" stroke-width="3"/>
+          <!-- Shirt & Arm Throwing -->
+          <path d="M 30 55 L 70 55 L 75 90 L 25 90 Z" fill="#87CEEB" stroke="#111" stroke-width="3"/>
+          <path d="M 70 60 L 88 48" fill="none" stroke="#FFE0BD" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 30 90 L 70 90 L 68 108 L 32 108 Z" fill="#122454" stroke="#111" stroke-width="3"/>
+          <rect x="36" y="108" width="8" height="12" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <rect x="56" y="108" width="8" height="12" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
+          <ellipse cx="38" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
+          <ellipse cx="62" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
         </svg>
+
         <div class="book-object" id="animBook" style="top: 30px; right: 60px; transform: rotate(15deg);"></div>
       </div>
       <div></div>
@@ -499,7 +529,7 @@
         <svg style="position: absolute; top: 10px; width: 100px; height: 50px;" viewBox="0 0 100 50">
           <path d="M 20 40 L 10 10 M 50 40 L 50 5 M 80 40 L 90 10" stroke="#E8321A" stroke-width="4" stroke-linecap="round"/>
         </svg>
-        <svg class="svg-char" viewBox="0 0 100 120">
+        <svg class="svg-char" viewBox="0 0 100 130">
           <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
           <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
           <path d="M 28 35 Q 24 45 29 50" fill="none" stroke="#111" stroke-width="3"/>
@@ -509,7 +539,7 @@
           <circle cx="43" cy="40" r="2.5" fill="#111"/>
           <circle cx="57" cy="40" r="2.5" fill="#111"/>
           <circle cx="50" cy="49" r="4" fill="none" stroke="#111" stroke-width="2.5"/>
-          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+          <path d="M 25 60 L 75 60 L 80 125 L 20 125 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
         </svg>
       </div>
       <div></div>
@@ -527,13 +557,13 @@
       </div>
 
       <div class="scene-canvas">
-        <svg class="svg-char" viewBox="0 0 100 120">
+        <svg class="svg-char" viewBox="0 0 100 130">
           <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
           <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
           <path d="M 40 36 A 2 2 0 0 1 46 36" fill="none" stroke="#111" stroke-width="2.5"/>
           <path d="M 54 36 A 2 2 0 0 1 60 36" fill="none" stroke="#111" stroke-width="2.5"/>
           <path d="M 45 48 Q 50 45 55 48" fill="none" stroke="#111" stroke-width="2.5"/>
-          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+          <path d="M 25 60 L 75 60 L 80 125 L 20 125 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
           <path d="M 30 75 L 15 50" stroke="#FF8C00" stroke-width="12" stroke-linecap="round"/>
           <path d="M 15 50 L 15 35" stroke="#FFE0BD" stroke-width="5" stroke-linecap="round"/>
         </svg>
@@ -547,13 +577,17 @@
 
       <div class="scene-canvas">
         <div class="dark-aura"></div>
-        <svg class="svg-char" viewBox="0 0 100 120">
-          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
-          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
-          <circle cx="42" cy="42" r="3" fill="#111"/>
-          <circle cx="58" cy="42" r="3" fill="#111"/>
-          <path d="M 42 54 Q 50 46 58 54" fill="none" stroke="#111" stroke-width="3"/>
-          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+        <svg class="svg-char" viewBox="0 0 100 130">
+          <circle cx="50" cy="35" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 30 35 C 30 18, 70 18, 70 35 C 62 25, 45 23, 30 35 Z" fill="#111"/>
+          <circle cx="42" cy="35" r="2.5" fill="#111"/>
+          <circle cx="58" cy="35" r="2.5" fill="#111"/>
+          <!-- Sad Mouth -->
+          <path d="M 43 48 Q 50 42 57 48" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 55 L 70 55 L 75 90 L 25 90 Z" fill="#87CEEB" stroke="#111" stroke-width="3"/>
+          <path d="M 30 90 L 70 90 L 68 108 L 32 108 Z" fill="#122454" stroke="#111" stroke-width="3"/>
+          <ellipse cx="38" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
+          <ellipse cx="62" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
         </svg>
         <span style="position: absolute; top: 20px; font-size: 2.5rem;">☁️ 😢</span>
       </div>
@@ -573,14 +607,17 @@
       <div class="badge-pop" style="background: green;">GOOD ACTION! 好行为！</div>
 
       <div class="scene-canvas">
-        <svg class="svg-char" viewBox="0 0 100 120">
-          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
-          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
-          <circle cx="42" cy="42" r="3" fill="#111"/>
-          <circle cx="58" cy="42" r="3" fill="#111"/>
-          <path d="M 44 52 Q 50 56 56 52" fill="none" stroke="#111" stroke-width="3"/>
-          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
-          <rect x="35" y="65" width="30" height="20" fill="#1A3C8F" stroke="#111" stroke-width="2"/>
+        <svg class="svg-char" viewBox="0 0 100 130">
+          <circle cx="50" cy="35" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 30 35 C 30 18, 70 18, 70 35 C 62 25, 45 23, 30 35 Z" fill="#111"/>
+          <circle cx="42" cy="35" r="2.5" fill="#111"/>
+          <circle cx="58" cy="35" r="2.5" fill="#111"/>
+          <path d="M 44 45 Q 50 49 56 45" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 55 L 70 55 L 75 90 L 25 90 Z" fill="#87CEEB" stroke="#111" stroke-width="3"/>
+          <path d="M 30 90 L 70 90 L 68 108 L 32 108 Z" fill="#122454" stroke="#111" stroke-width="3"/>
+          <rect x="35" y="60" width="30" height="20" fill="#1A3C8F" stroke="#111" stroke-width="2"/>
+          <ellipse cx="38" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
+          <ellipse cx="62" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
         </svg>
         <span style="position: absolute; top: 10px; font-size: 2rem;">✨ ⭐ ✨</span>
       </div>
@@ -601,13 +638,16 @@
 
       <div class="scene-canvas">
         <div class="golden-aura"></div>
-        <svg class="svg-char" viewBox="0 0 100 120">
-          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
-          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
-          <circle cx="42" cy="42" r="3" fill="#111"/>
-          <circle cx="58" cy="42" r="3" fill="#111"/>
-          <path d="M 40 50 Q 50 62 60 50 Z" fill="#E8321A" stroke="#111" stroke-width="2"/>
-          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+        <svg class="svg-char" viewBox="0 0 100 130">
+          <circle cx="50" cy="35" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 30 35 C 30 18, 70 18, 70 35 C 62 25, 45 23, 30 35 Z" fill="#111"/>
+          <circle cx="42" cy="35" r="2.5" fill="#111"/>
+          <circle cx="58" cy="35" r="2.5" fill="#111"/>
+          <path d="M 40 44 Q 50 54 60 44 Z" fill="#E8321A" stroke="#111" stroke-width="2"/>
+          <path d="M 30 55 L 70 55 L 75 90 L 25 90 Z" fill="#87CEEB" stroke="#111" stroke-width="3"/>
+          <path d="M 30 90 L 70 90 L 68 108 L 32 108 Z" fill="#122454" stroke="#111" stroke-width="3"/>
+          <ellipse cx="38" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
+          <ellipse cx="62" cy="123" rx="8" ry="5" fill="#FFF" stroke="#111" stroke-width="2.5"/>
         </svg>
         <span style="position: absolute; top: 10px; font-size: 2.2rem;">💡 🏆 A+</span>
       </div>
@@ -652,19 +692,20 @@
       <div class="subtitle">善因善果</div>
 
       <div class="scene-canvas" style="height: 140px;">
-        <svg class="svg-char bounce" viewBox="0 0 100 120" style="height: 130px;">
-          <path d="M 25 40 Q 50 10 75 40 Z" fill="#111"/>
-          <circle cx="50" cy="45" r="22" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
-          <circle cx="42" cy="42" r="3" fill="#111"/>
-          <circle cx="58" cy="42" r="3" fill="#111"/>
-          <path d="M 42 52 Q 50 60 58 52" fill="none" stroke="#111" stroke-width="3"/>
-          <path d="M 30 70 L 70 70 L 65 110 L 35 110 Z" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+        <svg class="svg-char bounce" viewBox="0 0 100 130" style="height: 130px;">
+          <circle cx="50" cy="35" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
+          <path d="M 30 35 C 30 18, 70 18, 70 35 C 62 25, 45 23, 30 35 Z" fill="#111"/>
+          <circle cx="42" cy="35" r="2.5" fill="#111"/>
+          <circle cx="58" cy="35" r="2.5" fill="#111"/>
+          <path d="M 42 45 Q 50 51 58 45" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M 30 55 L 70 55 L 75 90 L 25 90 Z" fill="#87CEEB" stroke="#111" stroke-width="3"/>
+          <path d="M 30 90 L 70 90 L 68 108 L 32 108 Z" fill="#122454" stroke="#111" stroke-width="3"/>
         </svg>
-        <svg class="svg-char bounce" viewBox="0 0 100 120" style="height: 130px; animation-delay: 0.1s;">
+        <svg class="svg-char bounce" viewBox="0 0 100 130" style="height: 130px; animation-delay: 0.1s;">
           <circle cx="50" cy="18" r="6" fill="#FFE0BD" stroke="#111" stroke-width="2"/>
           <circle cx="50" cy="38" r="20" fill="#FFE0BD" stroke="#111" stroke-width="3"/>
           <path d="M 44 48 Q 50 53 56 48" fill="none" stroke="#111" stroke-width="2.5"/>
-          <path d="M 25 60 L 75 60 L 80 120 L 20 120 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
+          <path d="M 25 60 L 75 60 L 80 125 L 20 125 Z" fill="#FF8C00" stroke="#111" stroke-width="3"/>
         </svg>
       </div>
 
@@ -699,7 +740,6 @@
   const totalPages = 9;
   let quizPassed = false;
 
-  // Initialize dots
   const dotsContainer = document.getElementById('dotsContainer');
   for (let i = 1; i <= totalPages; i++) {
     const dot = document.createElement('div');
@@ -707,7 +747,6 @@
     dotsContainer.appendChild(dot);
   }
 
-  // Text to Speech Engine
   function speakText(text, lang, btnElement) {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -717,7 +756,7 @@
 
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang;
-      utterance.rate = 0.85; // Slightly slower speed for young children
+      utterance.rate = 0.85;
 
       if (btnElement) btnElement.classList.add('speaking');
 
@@ -729,7 +768,6 @@
   }
 
   function updateUI() {
-    // Stop speech synthesis when changing pages
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
